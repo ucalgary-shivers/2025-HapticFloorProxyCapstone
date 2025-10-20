@@ -1,0 +1,29 @@
+---
+config:
+  theme: neo-dark
+---
+flowchart TD
+ subgraph Triangles["Triangles"]
+  end
+ subgraph PCB["PCB"]
+        ADC["Analog-to-Digital Converter"]
+        VCCS["Voltage-Controlled Current Source"]
+        DAC["Digital-to-Analog Converter"]
+  end
+ subgraph Actuator["Actuator"]
+        LC["Load Cell"]
+        LA["Linear Actuator"]
+  end
+ subgraph Sensor["Sensor"]
+  end
+    DAC --> VCCS
+    LA --- LC
+    LC --- Triangles
+    LC -- Force Signal --> ADC
+    LA -- Position Signal --> ADC
+    Sensor -- Interaction Detected --> ADC
+    HI(("Human Interaction")) --> Sensor
+    Triangles --> HI
+    ADC --> Rpi["Raspberry Pi 5"]
+    Rpi --> DAC
+    VCCS -- Motor Current --> LA
