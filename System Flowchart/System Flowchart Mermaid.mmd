@@ -3,7 +3,15 @@ config:
   theme: neo
 ---
 flowchart LR
- subgraph Triangles["Triangles"]
+ subgraph Triangles[Structural Design]
+    ATS[Actuator-to-Screw] --- Tiles[Triangular Tile]
+  end
+  subgraph Rpi[Raspberry Pi 5]
+    SPI[SPI Pins]
+    PWM[PWM Pins]
+
+    SPI --> control[Feedback Control Logic] --> PWM
+    ossia[ossia.io] --> PWM
   end
  subgraph PCB["PCB"]
     ADC["Analog-to-Digital Converters"]
@@ -11,13 +19,14 @@ flowchart LR
     LA["Linear Actuator"]
  subgraph Sensor["Sensor"]
   end
-    LA --- Triangles
+    LA --- ATS
     LA -- Position Signal --> ADC
     Sensor -- Interaction Detected --> ADC
     HI(("Human Interaction")) --> Sensor
-    Triangles --> HI
-    ADC -- SPI Communication --> Rpi["Raspberry Pi 5"]
-    Rpi -- PWM Position Output --> LAC
+    Tiles --> HI
+    ADC -- SPI Communication --> SPI
+    PWM -- PWM Position Output --> LAC
     subgraph Actuator
         LAC[Motor Driver Board] --> LA
     end
+    soundsig[Audio Signal] --> ossia
