@@ -1,0 +1,64 @@
+flowchart BT
+ subgraph SmartKnob1["SmartKnob"]
+        Pinion1["Pinion"]
+        BLDC1["BLDC Motor"]
+        ESP32_1["ESP32 S3"]
+        9V1["Battery"]
+  end
+ subgraph RC1["Rack and Pinion"]
+        SmartKnob1
+        Rack["Rack"]
+  end
+ subgraph BJ1["Ball Joint"]
+        Ball["Ball"]
+        Socket["Socket"]
+  end
+ subgraph SmartKnob2["SmartKnob"]
+        Pinion2["Pinion"]
+        BLDC2["BLDC Motor"]
+        ESP32_2["ESP32 S3"]
+        9V2["Battery"]
+  end
+ subgraph RC2["Rack and Pinion"]
+        SmartKnob2
+        Rack2["Rack2"]
+  end
+ subgraph BJ2["Ball Joint"]
+        Ball2["Ball"]
+        Socket2["Socket"]
+  end
+ subgraph SmartKnob3["SmartKnob"]
+        Pinion3["Pinion"]
+        BLDC3["BLDC Motor"]
+        ESP32_3["ESP32 S3"]
+        9V3["Battery"]
+  end
+ subgraph RC3["Rack and Pinion"]
+        SmartKnob3
+        Rack3["Rack3"]
+  end
+ subgraph BJ3["Ball Joint"]
+        Ball3["Ball"]
+        Socket3["Socket"]
+  end
+    9V1 <--> ESP32_1
+    ESP32_1 <--> BLDC1
+    BLDC1 <--> Pinion1
+    Pinion1 <--> Rack
+    Rack <--> Socket
+    Socket <--> Ball
+    9V2 <--> ESP32_2
+    ESP32_2 <--> BLDC2
+    BLDC2 <--> Pinion2
+    Pinion2 <--> Rack2
+    Rack2 <--> Socket2
+    Socket2 <--> Ball2
+    9V3 <--> ESP32_3
+    ESP32_3 <--> BLDC3
+    BLDC3 <--> Pinion3
+    Pinion3 <--> Rack3
+    Rack3 <--> Socket3
+    Socket3 <--> Ball3
+    Ball <--> Triangle["Triangle"]
+    Ball2 <--> Triangle
+    Ball3 <--> Triangle
