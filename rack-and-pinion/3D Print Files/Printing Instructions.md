@@ -3,7 +3,12 @@ Holder:
 * Infill Density 13
 * Grid Supports
 
-Rack/Pinion: 
+Pinion: 
+* Layer Height 0.15mm
+* Infill Density 15
+* No Supports
+
+Rack: 
 * Layer Height 0.15mm
 * Infill Density 15
 * Grid Supports (on build plate only)
