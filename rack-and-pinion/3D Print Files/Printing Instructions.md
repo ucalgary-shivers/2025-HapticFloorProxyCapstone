@@ -1,5 +1,5 @@
 Holder:
-* Layer Height 0.3mm
+* Layer Height 0.3mm (0.2mm with screw holes)
 * Infill Density 13
 * Grid Supports
 
@@ -15,5 +15,10 @@ Rack:
 
 Ball Joint:
 * Layer Height 0.15mm
+* Infill Density 15
+* Grid Supports
+
+Triangle:
+* Layer Height 0.2mm
 * Infill Density 15
 * Grid Supports
