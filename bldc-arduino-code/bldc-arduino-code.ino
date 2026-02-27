@@ -1,3 +1,32 @@
+// #include <Arduino.h>
+
+// /*
+//   AnalogReadSerial
+
+//   Reads an analog input on pin 0, prints the result to the Serial Monitor.
+//   Graphical representation is available using Serial Plotter (Tools > Serial Plotter menu).
+//   Attach the center pin of a potentiometer to pin A0, and the outside pins to +5V and ground.
+
+//   This example code is in the public domain.
+
+//   https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/
+// */
+
+// // the setup routine runs once when you press reset:
+// void setup() {
+//   // initialize serial communication at 9600 bits per second:
+//   Serial.begin(9600);
+// }
+
+// // the loop routine runs over and over again forever:
+// void loop() {
+//   // read the input on analog pin 0:
+//   int sensorValue = analogRead(A0);
+//   // print out the value you read:
+//   Serial.println(sensorValue);
+//   delay(1);  // delay in between reads for stability
+// }
+
 #include <Arduino.h>
 
 /**
@@ -15,7 +44,7 @@ MagneticSensorI2C sensor = MagneticSensorI2C(AS5600_I2C); // Using I2C communica
 
 // BLDC motor & driver instance
 BLDCMotor motor = BLDCMotor(11); // The number of pole pairs of 2804 and 2208 motors is 7, and the number of pole pairs of 4015 motors is 11
-BLDCDriver3PWM driver = BLDCDriver3PWM(25,33,32,26); //PWM pins are 25, 33, and 32, and the enable pin is 26. The wiring of the FOC board and the development board must correspond.
+BLDCDriver3PWM driver = BLDCDriver3PWM(8,3,46,9); //PWM pins are 25, 33, and 32, and the enable pin is 26. The wiring of the FOC board and the development board must correspond.
 
 float target_angle = 0; //Define the angle variable, which can also be torque or speed.
 //Instantiate the commander
