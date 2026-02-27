@@ -44,7 +44,7 @@ MagneticSensorI2C sensor = MagneticSensorI2C(AS5600_I2C); // Using I2C communica
 
 // BLDC motor & driver instance
 BLDCMotor motor = BLDCMotor(11); // The number of pole pairs of 2804 and 2208 motors is 7, and the number of pole pairs of 4015 motors is 11
-BLDCDriver3PWM driver = BLDCDriver3PWM(8,3,46,9); //PWM pins are 25, 33, and 32, and the enable pin is 26. The wiring of the FOC board and the development board must correspond.
+BLDCDriver3PWM driver = BLDCDriver3PWM(8,3,46,9); //PWM pins are 8, 3, and 46, and the enable pin is 9. The wiring of the FOC board and the development board must correspond.
 
 float target_angle = 0; //Define the angle variable, which can also be torque or speed.
 //Instantiate the commander
