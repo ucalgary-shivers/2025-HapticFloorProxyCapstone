@@ -1,0 +1,8 @@
+Change Footprint: Cannot match pads with new footprint in component :B1 Footprint:SimpleFocMini
+Add Pin To Net: Unknown Pin: Pin B1-14
+Add Pin To Net: Unknown Pin: Pin B1-15
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B1 DRI0058
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B2 ESP32-S3-LiPo
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J1 JST-HX-2W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J2 JST-XH-3W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J3 JST-XH-4W
