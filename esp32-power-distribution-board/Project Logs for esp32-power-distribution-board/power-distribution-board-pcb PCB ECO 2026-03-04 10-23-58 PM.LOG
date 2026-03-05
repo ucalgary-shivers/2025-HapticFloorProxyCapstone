@@ -1,0 +1,15 @@
+Added Component: Designator=J1(CONN_S2B-XH-A_JST)
+Added Component: Designator=J2(CONN_S2B-XH-A_JST)
+Added Component: Designator=J3(CONN_S2B-XH-A_JST)
+Added Component: Designator=J4(CONN_S2B-XH-A_JST)
+Added Pin To Net: NetName=12V Pin=J1-1
+Added Pin To Net: NetName=12V Pin=J2-1
+Added Pin To Net: NetName=12V Pin=J3-1
+Added Pin To Net: NetName=12V Pin=J4-1
+Added Net: Name=12V
+Added Pin To Net: NetName=GND Pin=J1-2
+Added Pin To Net: NetName=GND Pin=J2-2
+Added Pin To Net: NetName=GND Pin=J3-2
+Added Pin To Net: NetName=GND Pin=J4-2
+Added Net: Name=GND
+Added Class: Name=power-distribution-board-schematic
