@@ -46,13 +46,16 @@ MagneticSensorI2C sensor = MagneticSensorI2C(AS5600_I2C); // Using I2C communica
 BLDCMotor motor = BLDCMotor(11); // The number of pole pairs of 2804 and 2208 motors is 7, and the number of pole pairs of 4015 motors is 11
 BLDCDriver3PWM driver = BLDCDriver3PWM(8,3,46,9); //PWM pins are 8, 3, and 46, and the enable pin is 9. The wiring of the FOC board and the development board must correspond.
 
-float target_angle = 0; //Define the angle variable, which can also be torque or speed.
-//Instantiate the commander
-Commander command = Commander(Serial); //Send command via the serial port
-void doTarget(char* cmd) { command.scalar(&target_angle, cmd); }
+float rampAngle = 3.14;      //180 degrees in radians 
+float minTorque = 0.3;      //minimum torque for small angles
+float maxTorque = 4.0;
+
+// Track continuous angle (no wrapping!)
+float continuousAngle = 0;
+float prevAngle = 0;
 
 void setup() { //Initialization
-
+Serial.begin(115200);
 // Initialize magnetic sensor hardware
 sensor.init(); //Sensor initialization
 // Link the motor to the sensor
@@ -69,7 +72,7 @@ motor.linkDriver(&driver); // Connect the motor to the driver
 motor.foc_modulation = FOCModulationType::SpaceVectorPWM; // Use PWM drive
 
 // Set the motion control loop to be used
-motor.controller = MotionControlType::angle; // Angle mode
+motor.controller = MotionControlType::torque; // torque mode
 
 // Velocity PI controller parameters
 motor.PID_velocity.P = 0.05f; // Velocity P value. This value should not be too large, otherwise it will cause jitter.
@@ -97,19 +100,67 @@ motor.init(); // Initialize the motor
 // Align sensor and start FOC
 motor.initFOC(); // Align sensor and start FOC
 
-// Add target command T
-command.add('T', doTarget, "target angle"); // Send the position via the serial port T command. For example, T6.28 means the motor rotates 6.28 radians, or 1 revolution.
+continuousAngle = sensor.getAngle();
+prevAngle = continuousAngle;
 
 Serial.println(F("Motor ready."));
-Serial.println(F("Set the target angle using serial terminal:"));
 _delay(1000);
 }
 
 void loop() {
 motor.loopFOC(); // Start, apply power
 
-motor.move(target_angle); // Move to target position
+//get raw angle
+float rawAngle = sensor.getAngle();
 
-command.run(); // Monitor input commands
+//tracks how much we've moved
+float delta = rawAngle - prevAngle;
+
+// Handle wrap-around (if delta > PI, we wrapped the other way)
+if (delta > PI) delta -= 2 * PI;
+if (delta < -PI) delta += 2 * PI;
+
+continuousAngle += delta;
+prevAngle = rawAngle;
+
+// Use continuous angle for calculations
+float absAngle = fabs(continuousAngle);
+float torque = 0; //initialize
+
+// Calculate torque magnitude
+float magnitude;
+
+if (absAngle <= rampAngle) {
+    //within 0 - rampAngle: torque increases with angle
+    float ratio = absAngle / rampAngle;
+    magnitude = maxTorque * ratio;
+} else {
+    //past rampAngle: holds max torque forever
+    magnitude = maxTorque;
+}
+
+//if magnitude < minTorque, stay at 0.3 
+if (magnitude < minTorque) magnitude = minTorque;
+
+//apply torque in correct direction
+if (continuousAngle > 0) {
+  //turned to the right
+  torque = -magnitude;  //push back to the left
+} else {
+  //turned to left or at centre
+  torque = magnitude;    //push back to the right
+}
+
+motor.move(torque); // Move to target position
+
+// Debug
+static unsigned long lastPrint = 0;
+if (millis() - lastPrint > 300) {
+    Serial.print("Angle: ");
+    Serial.print(rawAngle);
+    Serial.print(" | Torque: ");
+    Serial.println(torque);
+    lastPrint = millis();
+}
 
 }
