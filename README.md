@@ -19,3 +19,16 @@ ENGG 501/502 Interdisciplinary Capstone Project
 ### Software
 * Aidan Gaede-Janke (AidanGJ)
 * Yaseen Rashid (YaseeenMR)
+
+
+## BLDC Libraries and Board Setup
+
+### Library Requirement
+- This project uses **SimpleFOC** for BLDC motor control.
+
+Install the library using:
+Arduino IDE → Library Manager → Search **SimpleFOC**
+
+### Board Selection
+
+we used the **OLIMEX ESP32-S3 DevKit Lipo**
