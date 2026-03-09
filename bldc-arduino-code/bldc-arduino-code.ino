@@ -1,121 +1,186 @@
 #include <Arduino.h>
-#include <SimpleFOC.h> // Be sure to load this library
+#include <SimpleFOC.h>
 
-// PIN CONFIG
-#define IN1 8
-#define IN2 3
-#define IN3 46
-#define EN 9
+//motor 1 pins
+#define IN1_1 8
+#define IN2_1 3
+#define IN3_1 46
+#define EN_1 9
+#define SDA_1 48  //motor 1 encoder I2C
+#define SCL_1 47
 
-MagneticSensorI2C sensor = MagneticSensorI2C(AS5600_I2C); // Using I2C communication, connect the SDA and SCL pins of AS5600 to the corresponding SDA and SCL pins of ESP32. There is no need to define the pins. If you want to use other pins, you can do so, but you need to redefine them.
+//motor 2 pins
+#define IN1_2 15
+#define IN2_2 16
+#define IN3_2 17
+#define EN_2 18
+#define SDA_2 40  //motor 2 encoder I2C
+#define SCL_2 39
 
-// BLDC motor & driver instance
-BLDCMotor motor = BLDCMotor(11); // The number of pole pairs of 2804 and 2208 motors is 7, and the number of pole pairs of 4015 motors is 11
-BLDCDriver3PWM driver = BLDCDriver3PWM(IN1, IN2, IN3, EN); //PWM pins are 8, 3, and 46, and the enable pin is 9. The wiring of the FOC board and the development board must correspond.
+//motor 3 pins 
+#define IN1_3 4
+#define IN2_3 5
+#define IN3_3 6
+#define EN_3 7
+#define SDA_3 41  //motor 3 encoder I2C
+#define SCL_3 42
 
-float rampAngle = 3.14;      //180 degrees in radians 
-float minTorque = 0.3;      //minimum torque for small angles
-float maxTorque = 4.0;
-const float DEAD_ZONE = 0.03f;
+//sensors
+MagneticSensorI2C sensor1 = MagneticSensorI2C(AS5600_I2C);
+MagneticSensorI2C sensor2 = MagneticSensorI2C(AS5600_I2C);
+//MagneticSensorI2C sensor3 = MagneticSensorI2C(0x36, 12, 0x0C, 8);
 
-//track continuous angle
-float continuousAngle = 0;
-float prevAngle = 0;
-float center_angle = 0; 
+TwoWire I2Cbus1 = TwoWire(0);  //I2C bus for motor 1
+TwoWire I2Cbus2 = TwoWire(1);  //I2C bus for motor 2
+//TwoWire I2Cbus3 = TwoWire(2);  //I2C bus for motor 3
 
-void setup() { //Initialization
+//all 11 pole
+BLDCMotor motor1 = BLDCMotor(11);
+BLDCMotor motor2 = BLDCMotor(11);
+//BLDCMotor motor3 = BLDCMotor(11);
+
+//drivers
+BLDCDriver3PWM driver1 = BLDCDriver3PWM(IN1_1, IN2_1, IN3_1, EN_1);
+BLDCDriver3PWM driver2 = BLDCDriver3PWM(IN1_2, IN2_2, IN3_2, EN_2);
+//BLDCDriver3PWM driver3 = BLDCDriver3PWM(IN1_3, IN2_3, IN3_3, EN_3);
+
+float rampAngle = 3.14;      // 180 degrees in radians
+float minTorque = 0.3;        // minimum torque for small angles
+float maxTorque = 3.0;        // maximum torque (adjust as needed)
+const float DEAD_ZONE = 0.03f; //deadzone size
+
+//track continuous angles
+float continuousAngle1 = 0, continuousAngle2 = 0;//, continuousAngle3 = 0;
+float prevAngle1 = 0, prevAngle2 = 0;//, prevAngle3 = 0;
+float center_angle1 = 0, center_angle2 = 0;//, center_angle3 = 0; //uncomment when needed
+
+void setup() {
   Serial.begin(115200);
-  sensor.init(); //Sensor initialization
-  motor.linkSensor(&sensor); //Motor to sensor connection
+  
+  //initialize I2C bus
+  I2Cbus1.begin(SDA_1, SCL_1);
+  pinMode(SDA_1, INPUT_PULLUP);  //force internal pullup ON
+  pinMode(SCL_1, INPUT_PULLUP);
 
-  // Driver configuration
-  driver.voltage_power_supply = 12; //Power supply voltage connected to the driver
-  driver.init(); //Driver initialization
-  motor.linkDriver(&driver); // Connect the motor to the driver
-
-  // Choose FOC modulation (optional)
-  motor.foc_modulation = FOCModulationType::SpaceVectorPWM; // Use PWM drive
-  motor.controller = MotionControlType::torque; // Torque mode
-  motor.voltage_limit = 6; // Limit the maximum voltage. This value is generally half the supply voltage.
-
-  // Velocity PI controller parameters
-  motor.PID_velocity.P = 0.05f; // Velocity P value. This value should not be too large, otherwise it will cause jitter.
-  motor.PID_velocity.I = 0.02; // A larger value will slow down the response.
-  motor.PID_velocity.D = 0;
-  motor.LPF_velocity.Tf = 0.01f; //filtering
-
-  motor.useMonitoring(Serial); // Use monitoring with serial
-
-  motor.init(); // Initialize the motor
-  motor.initFOC(); // Align sensor and start FOC
-
-  //calibrate the center
-  _delay(500);  //give it a moment to settle
-  center_angle = motor.shaft_angle;  //store current position as center
-  continuousAngle = center_angle;     //reset continuous angle
-  prevAngle = center_angle;
-
-  Serial.println(F("Motor ready."));
-  _delay(1000);
+  I2Cbus2.begin(SDA_2, SCL_2);
+  pinMode(SDA_2, INPUT_PULLUP);
+  pinMode(SCL_2, INPUT_PULLUP);
+/*
+  I2Cbus3.begin(SDA_3, SCL_3);  // Motor 3 encoder on pins 
+  pinMode(SDA_3, INPUT_PULLUP);
+  pinMode(SCL_3, INPUT_PULLUP);
+*/
+  //motor setup
+  setupMotor(motor1, driver1, sensor1, I2Cbus1, continuousAngle1, prevAngle1, center_angle1);
+  setupMotor(motor2, driver2, sensor2, I2Cbus2, continuousAngle2, prevAngle2, center_angle2);
+  //setupMotor(motor3, driver3, sensor3, I2Cbus3, continuousAngle3, prevAngle3);
+  
 }
 
-void loop() {
-  motor.loopFOC();
+void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sensor, TwoWire &i2cBus, float &contAngle, float &prev, float &center) {
   
-  float rawAngle = sensor.getAngle(); //get raw angle
-  float delta = rawAngle - prevAngle; //tracks how much we've moved
+  sensor.init(&i2cBus);
+  motor.linkSensor(&sensor);
   
-  //handle wrap-around (if delta > PI, we wrapped the other way)
+  driver.voltage_power_supply = 12;
+  driver.init();
+  
+  motor.linkDriver(&driver);
+  
+  motor.foc_modulation = FOCModulationType::SpaceVectorPWM;
+  motor.controller = MotionControlType::torque;
+  motor.voltage_limit = 6;
+  
+  motor.PID_velocity.P = 0.05f;
+  motor.PID_velocity.I = 0.02f;
+  motor.PID_velocity.D = 0;
+  motor.LPF_velocity.Tf = 0.01f;
+  
+  motor.useMonitoring(Serial);
+  
+  motor.current_sense = nullptr;
+  motor.init();
+  motor.initFOC();
+  
+  delay(500);
+  center = motor.shaft_angle;
+  contAngle = center;
+  prev = center;
+}
+
+float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &sensor, float center) {
+    
+  float rawAngle = sensor.getAngle();
+  float delta = rawAngle - prevAngle;
+  
+  // Handle wrap-around
   if (delta > PI) delta -= 2 * PI;
   if (delta < -PI) delta += 2 * PI;
   
-  continuousAngle += delta;
+  contAngle += delta;
   prevAngle = rawAngle;
-  //use position relative to calibrated center
-  float position_error = continuousAngle - center_angle;
+  //position relative to calibrated center
+  float position_error = contAngle - center;
   float absAngle = fabs(position_error);
+
   float magnitude;
   if (absAngle <= rampAngle) {
-      //within 0 - rampAngle: torque increases with angle
-      float ratio = absAngle / rampAngle;
-      magnitude = maxTorque * ratio;
+    //within 0 - rampAngle: torque increases with angle
+    float ratio = absAngle / rampAngle;
+    magnitude = maxTorque * ratio;
   } else {
-      //past rampAngle: holds max torque forever
-      magnitude = maxTorque;
+    //past rampAngle: holds max torque forever
+    magnitude = maxTorque;
   }
 
-  //apply torque in correct direction
+    //if magnitude < minTorque, stay at 0.3 
+  if (magnitude < minTorque) magnitude = minTorque;
+
   float torque;
   if (position_error > 0) {
-    //turned to the right
-    torque = -magnitude;  //push back to the left
+    torque = -magnitude;
   } else {
-    //turned to left or at centre
-    torque = magnitude;    //push back to the right
+    torque = magnitude;
   }
-
-  //deadzone so there's no buzzing in the center
+  //deadzone
   if (fabs(position_error) < DEAD_ZONE) {
     torque = 0;
-  } 
-  // only apply minTorque  if we're outside the deadzone and magnitude is too small
-  else if (fabs(torque) < minTorque){
+  }
+  //min torque outside deadzone (EXACTLY like your working code)
+  else if (fabs(torque) < minTorque) {
     if (position_error > 0) {
-    torque = -minTorque;  // turned right, push back left
+      torque = -minTorque;
     } else {
-      torque = minTorque;    // turned left, push back right
+      torque = minTorque;
     }
   }
+  return torque;
+}
+
+void loop() {
+  motor1.loopFOC();
+  motor2.loopFOC();
+  //motor3.loopFOC();
   
-  motor.move(torque);
+  //update motor 1 
+  float torque1 = computeTorque(continuousAngle1, prevAngle1, sensor1, center_angle1);
+  motor1.move(torque1);
   
-  //debug
+  //update motor 2 
+  float torque2 = computeTorque(continuousAngle2, prevAngle2, sensor2, center_angle2);
+  motor2.move(torque2);
+  /*
+  //update motor 3 
+  float torque3 = computeTorque(continuousAngle3, prevAngle3, sensor3, center_angle3);
+  motor3.move(torque3);
+*/
+  //print status every 500ms
   static unsigned long lastPrint = 0;
-  if (millis() - lastPrint > 300) {
-      Serial.print("Angle: ");
-      Serial.print(rawAngle);
-      Serial.print(" | Torque: ");
-      Serial.println(torque);
-      lastPrint = millis();
+  if (millis() - lastPrint > 500) {
+    Serial.print("M1: "); Serial.print(continuousAngle1);
+    Serial.print(" M2: "); Serial.print(continuousAngle2);
+    //Serial.print(" M3: "); Serial.println(continuousAngle3);
+    Serial.println();
+    lastPrint = millis();
   }
 }
