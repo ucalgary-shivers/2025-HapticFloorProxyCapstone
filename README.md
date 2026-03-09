@@ -22,6 +22,6 @@ ENGG 501/502 Interdisciplinary Capstone Project
 
 ## Contents
 
-* [Software Code and Documentation](Software/README.md)
-* [PCB Design Documentation](Electrical/README.md)
-* [Mechanical Design Documentation](Mechanical/README.md)
+* [Software](Software/README.md): Software Code and Documentation
+* [Electrical](Electrical/README.md): PCB Design Documentation
+* [Mechanical](Mechanical/README.md): Mechanical Design Documentation
