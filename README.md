@@ -19,3 +19,9 @@ ENGG 501/502 Interdisciplinary Capstone Project
 ### Software
 * Aidan Gaede-Janke (AidanGJ)
 * Yaseen Rashid (YaseeenMR)
+
+## Contents
+
+* [Software](Software/README.md): Software Code and Documentation
+* [Electrical](Electrical/README.md): PCB Design Documentation
+* [Mechanical](Mechanical/README.md): Mechanical Design Documentation
