@@ -1,48 +1,46 @@
 #include <Arduino.h>
 #include <SimpleFOC.h>
 
+//mux i2c address
+#define MUX_ADDR 0x70
+
+//channel assignments for each motor on the mux
+#define MOTOR1_CHANNEL 0
+#define MOTOR2_CHANNEL 1
+#define MOTOR3_CHANNEL 2
+
 //motor 1 pins
 #define IN1_1 8
 #define IN2_1 3
 #define IN3_1 46
 #define EN_1 9
-#define SDA_1 48  //motor 1 encoder I2C
-#define SCL_1 47
 
 //motor 2 pins
 #define IN1_2 15
 #define IN2_2 16
 #define IN3_2 17
 #define EN_2 18
-#define SDA_2 40  //motor 2 encoder I2C
-#define SCL_2 39
 
 //motor 3 pins 
 #define IN1_3 4
 #define IN2_3 5
 #define IN3_3 6
 #define EN_3 7
-#define SDA_3 41  //motor 3 encoder I2C
-#define SCL_3 42
 
 //sensors
 MagneticSensorI2C sensor1 = MagneticSensorI2C(AS5600_I2C);
 MagneticSensorI2C sensor2 = MagneticSensorI2C(AS5600_I2C);
-//MagneticSensorI2C sensor3 = MagneticSensorI2C(0x36, 12, 0x0C, 8);
-
-TwoWire I2Cbus1 = TwoWire(0);  //I2C bus for motor 1
-TwoWire I2Cbus2 = TwoWire(1);  //I2C bus for motor 2
-//TwoWire I2Cbus3 = TwoWire(2);  //I2C bus for motor 3
+MagneticSensorI2C sensor3 = MagneticSensorI2C(AS5600_I2C);
 
 //all 11 pole
 BLDCMotor motor1 = BLDCMotor(11);
 BLDCMotor motor2 = BLDCMotor(11);
-//BLDCMotor motor3 = BLDCMotor(11);
+BLDCMotor motor3 = BLDCMotor(11);
 
 //drivers
 BLDCDriver3PWM driver1 = BLDCDriver3PWM(IN1_1, IN2_1, IN3_1, EN_1);
 BLDCDriver3PWM driver2 = BLDCDriver3PWM(IN1_2, IN2_2, IN3_2, EN_2);
-//BLDCDriver3PWM driver3 = BLDCDriver3PWM(IN1_3, IN2_3, IN3_3, EN_3);
+BLDCDriver3PWM driver3 = BLDCDriver3PWM(IN1_3, IN2_3, IN3_3, EN_3);
 
 float rampAngle = 3.14;      // 180 degrees in radians
 float minTorque = 0.3;        // minimum torque for small angles
@@ -50,36 +48,41 @@ float maxTorque = 3.0;        // maximum torque (adjust as needed)
 const float DEAD_ZONE = 0.03f; //deadzone size
 
 //track continuous angles
-float continuousAngle1 = 0, continuousAngle2 = 0;//, continuousAngle3 = 0;
-float prevAngle1 = 0, prevAngle2 = 0;//, prevAngle3 = 0;
-float center_angle1 = 0, center_angle2 = 0;//, center_angle3 = 0; //uncomment when needed
+float continuousAngle1 = 0, continuousAngle2 = 0, continuousAngle3 = 0;
+float prevAngle1 = 0, prevAngle2 = 0, prevAngle3 = 0;
+float center_angle1 = 0, center_angle2 = 0, center_angle3 = 0;
+
+//function to select which mux channel is active
+void selectMuxChannel(uint8_t channel) {
+
+  Wire.beginTransmission(MUX_ADDR);
+  Wire.write(1 << channel);  //send byte to select channel (0x01 for ch0, 0x02 for ch1, etc)
+  Wire.endTransmission();
+}
 
 void setup() {
   Serial.begin(115200);
   
-  //initialize I2C bus
-  I2Cbus1.begin(SDA_1, SCL_1);
-  pinMode(SDA_1, INPUT_PULLUP);  //force internal pullup ON
-  pinMode(SCL_1, INPUT_PULLUP);
+  //initialize main i2c bus (ESP32 to MUX)
+  //using ESP32 default i2c pins 47/48
+  Wire.begin();
 
-  I2Cbus2.begin(SDA_2, SCL_2);
-  pinMode(SDA_2, INPUT_PULLUP);
-  pinMode(SCL_2, INPUT_PULLUP);
-/*
-  I2Cbus3.begin(SDA_3, SCL_3);  // Motor 3 encoder on pins 
-  pinMode(SDA_3, INPUT_PULLUP);
-  pinMode(SCL_3, INPUT_PULLUP);
-*/
-  //motor setup
-  setupMotor(motor1, driver1, sensor1, I2Cbus1, continuousAngle1, prevAngle1, center_angle1);
-  setupMotor(motor2, driver2, sensor2, I2Cbus2, continuousAngle2, prevAngle2, center_angle2);
-  //setupMotor(motor3, driver3, sensor3, I2Cbus3, continuousAngle3, prevAngle3);
+  //select motor 1's channel before initializing its sensor
+  selectMuxChannel(MOTOR1_CHANNEL);
+  setupMotor(motor1, driver1, sensor1, continuousAngle1, prevAngle1, center_angle1);
   
+  //motor setup
+  selectMuxChannel(MOTOR2_CHANNEL);
+  setupMotor(motor2, driver2, sensor2, continuousAngle2, prevAngle2, center_angle2);
+
+  selectMuxChannel(MOTOR3_CHANNEL);
+  setupMotor(motor3, driver3, sensor3, continuousAngle3, prevAngle3, center_angle3);
 }
 
-void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sensor, TwoWire &i2cBus, float &contAngle, float &prev, float &center) {
+void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sensor, float &contAngle, float &prev, float &center) {
   
-  sensor.init(&i2cBus);
+  //new: sensor init now uses the currently selected mux channel
+  sensor.init();  //removed the &i2cBus parameter
   motor.linkSensor(&sensor);
   
   driver.voltage_power_supply = 12;
@@ -146,7 +149,7 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
   if (fabs(position_error) < DEAD_ZONE) {
     torque = 0;
   }
-  //min torque outside deadzone (EXACTLY like your working code)
+  //min torque outside deadzone
   else if (fabs(torque) < minTorque) {
     if (position_error > 0) {
       torque = -minTorque;
@@ -158,29 +161,39 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
 }
 
 void loop() {
+  //select motor 1's channel before reading its sensor
+  selectMuxChannel(MOTOR1_CHANNEL);
   motor1.loopFOC();
+
+  selectMuxChannel(MOTOR2_CHANNEL);
   motor2.loopFOC();
-  //motor3.loopFOC();
+
+  selectMuxChannel(MOTOR3_CHANNEL);
+  motor3.loopFOC();
   
   //update motor 1 
+  selectMuxChannel(MOTOR1_CHANNEL);
   float torque1 = computeTorque(continuousAngle1, prevAngle1, sensor1, center_angle1);
   motor1.move(torque1);
   
   //update motor 2 
+  selectMuxChannel(MOTOR2_CHANNEL);
   float torque2 = computeTorque(continuousAngle2, prevAngle2, sensor2, center_angle2);
   motor2.move(torque2);
-  /*
+  
   //update motor 3 
+  selectMuxChannel(MOTOR3_CHANNEL);
   float torque3 = computeTorque(continuousAngle3, prevAngle3, sensor3, center_angle3);
   motor3.move(torque3);
-*/
+
   //print status every 500ms
   static unsigned long lastPrint = 0;
   if (millis() - lastPrint > 500) {
-    Serial.print("M1: "); Serial.print(continuousAngle1);
-    Serial.print(" M2: "); Serial.print(continuousAngle2);
-    //Serial.print(" M3: "); Serial.println(continuousAngle3);
+    Serial.print("M1: "); Serial.print(torque1);
+    Serial.print(" M2: "); Serial.print(torque2);
+    Serial.print(" M3: "); Serial.println(torque3);
     Serial.println();
     lastPrint = millis();
+
   }
 }
