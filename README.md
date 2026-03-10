@@ -21,8 +21,8 @@ ENGG 501/502 Interdisciplinary Capstone Project
 * Nadeem Moosa ([DeemDeem52](https://github.com/DeemDeem52))
 
 ### Software
-* Aidan Gaede-Janke (AidanGJ)
-* Yaseen Rashid (YaseeenMR)
+* Aidan Gaede-Janke ([AidanGJ](https://github.com/AidanGJ))
+* Yaseen Rashid ([YaseeenMR](https://github.com/YaseeenMR))
 
 ## Contents
 
