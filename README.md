@@ -11,7 +11,6 @@ ENGG 501/502 Interdisciplinary Capstone Project
 
 * Duc Le
 ([duc0905](https://github.com/duc0905))
-
 ### Mechanical
 * Sebastian Gil ([EmpOfBol](https://github.com/EmpOfBol))
 
