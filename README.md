@@ -10,7 +10,7 @@ ENGG 501/502 Interdisciplinary Capstone Project
 * Issac Ng ([nkh6601](https://github.com/nkh6601))
 
 * Duc Le
-([xxxx](https://github.com/xxxx))
+([duc0905](https://github.com/duc0905))
 
 ### Mechanical
 * Sebastian Gil ([EmpOfBol](https://github.com/EmpOfBol))
