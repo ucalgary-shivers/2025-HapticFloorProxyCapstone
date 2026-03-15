@@ -13,3 +13,5 @@ It consists of:
 * the holder,
 * the rack, and
 * the pinion.
+
+Instructions for 3D printing are available [here](<Printing Instructions.md>).
