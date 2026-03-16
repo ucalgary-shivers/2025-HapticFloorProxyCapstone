@@ -1,6 +1,6 @@
 # BLDC Design Changelog
 
-## Holder
+## Enclosure
 * V6: Extended front face of rack holding area to prevent misalignments causing the rack to get stuck.
 * V5: Adjusted clearances to allow for better fitting of screw heads.
 * V4: Added cut area to fit integrated PCB. Removed part of the front face to allow for easier access to the motor during assembly.
