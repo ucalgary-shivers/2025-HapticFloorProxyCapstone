@@ -9,4 +9,4 @@ The Mechanical Design folder is sorted by design version.
 
 ## Requirements
 
-[Dassault Systems SolidWorks](https://www.solidworks.com/) v. x.y.z
+[Dassault Systems SolidWorks](https://www.solidworks.com/) 2025 SP5.0
