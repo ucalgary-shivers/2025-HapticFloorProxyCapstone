@@ -3,7 +3,7 @@
 This folder is sorted by design version. 
 
 ## Changelog
-* [Design 3](<D3>): Adapter version, intended for use with Actuonix actuators
+* [Design 3](<D3>): Adapter version, intended for use with Actuonix actuators; first test of rack-and-pinion actuator
 * [Design 2](<D2>): Ring and Stake design adjusted for modularity
 * [Design 1](<D1>): Initial testing of mechanical design
 
