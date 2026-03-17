@@ -1,7 +1,7 @@
 # Tile Assembly Changelog
 
 ## Triangular Tile
-* V1: Based on Design 3, Version 2. Added square holes to fit ball-and-socket joint via friction fitting.
+* V1: Based on [Design 3, Version 2](<../../Archived Design Iterations/README.md>). Added square holes to fit ball-and-socket joint via friction fitting.
 
 ## Ball-and-Socket Joint
 * V4: Rebuilt lid and container to smaller diameter specification.

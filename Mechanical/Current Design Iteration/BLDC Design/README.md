@@ -13,4 +13,4 @@
 * V1: Initial test to attach pinion to BLDC Motor.
 
 ## Rack
-* V1: Same as SmartKnob rack.
+* V1: Same as SmartKnob rack ([Design D4A, Version 1](<../SmartKnob Design/README.md>)).
