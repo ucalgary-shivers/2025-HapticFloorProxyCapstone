@@ -1,0 +1,70 @@
+flowchart BT
+ subgraph RC1["Rack and Pinion"]
+        Rack["Rack Gear"]
+        Pinion1["Pinion Gear"]
+        BLDC1["BLDC Motor"]
+  end
+ subgraph BJ1["Ball Joint"]
+        Ball["Ball"]
+        Socket["Socket"]
+  end
+ subgraph RC2["Rack and Pinion"]
+        Rack2["Rack Gear"]
+        Pinion2["Pinion Gear"]
+        BLDC2["BLDC Motor"]
+  end
+ subgraph BJ2["Ball Joint"]
+        Ball2["Ball"]
+        Socket2["Socket"]
+  end
+ subgraph RC3["Rack and Pinion"]
+        Rack3["Rack Gear"]
+        Pinion3["Pinion Gear"]
+        BLDC3["BLDC Motor"]
+  end
+ subgraph BJ3["Ball Joint"]
+        Ball3["Ball"]
+        Socket3["Socket"]
+  end
+ subgraph PCB1["PCB"]
+        ESP321["ESP32 Mini"]
+        FOC1["SimpleFOC Board"]
+  end
+ subgraph PCB1["PCB"]
+  end
+ subgraph PCB2["PCB"]
+        FOC2["SimpleFOC Board"]
+        ESP322["ESP32 Mini"]
+  end
+ subgraph PCB3["PCB"]
+        FOC3["SimpleFOC Board"]
+        ESP323["ESP32 Mini"]
+  end
+    ESP321 <-- I2C --> FOC1
+    ESP322 <-- I2C --> FOC2
+    ESP323 <-- I2C --> FOC3
+    Wall["Wall Power"] --> PDB["Power Distribution Board"]
+    PDB ----> FOC1 & FOC2 & FOC3
+    FOC1 --> BLDC1
+    FOC2 --> BLDC2
+    FOC3 --> BLDC3
+    Programming["Programming"] --> USB["USB Hub"]
+    USB --> ESP321 & ESP322 & ESP323
+    ESP321 --> BLDC1
+    ESP322 --> BLDC2
+    ESP323 --> BLDC3
+    BLDC1 <--> Pinion1
+    Pinion1 <--> Rack
+    Rack <--> Socket
+    Socket <--> Ball
+    BLDC2 <--> Pinion2
+    Pinion2 <--> Rack2
+    Rack2 <--> Socket2
+    Socket2 <--> Ball2
+    BLDC3 <--> Pinion3
+    Pinion3 <--> Rack3
+    Rack3 <--> Socket3
+    Socket3 <--> Ball3
+    Ball <--> Triangle["Triangle"]
+    Ball2 <--> Triangle
+    Ball3 <--> Triangle
