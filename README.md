@@ -28,3 +28,7 @@ ENGG 501/502 Interdisciplinary Capstone Project
 * [Software](Software/README.md): Software Code and Documentation
 * [Electrical](Electrical/README.md): PCB Design Documentation
 * [Mechanical](Mechanical/README.md): Mechanical Design Documentation
+
+
+## 
+![Image of the single-triangle BLDC Motor version](model_image.png)
