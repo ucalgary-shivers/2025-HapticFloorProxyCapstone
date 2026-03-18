@@ -1,45 +1,63 @@
 flowchart BT
  subgraph SmartKnob1["SmartKnob"]
+      subgraph pad0[ ]
         Pinion1["Pinion"]
         BLDC1["BLDC Motor"]
         ESP32_1["ESP32 S3"]
         9V1["Battery"]
+      end
   end
- subgraph RC1["Rack and Pinion"]
+ subgraph RC1["Actuator"]
+      subgraph pad1[ ]
         SmartKnob1
         Rack["Rack"]
+      end
   end
  subgraph BJ1["Ball Joint"]
+      subgraph pad2[ ]
         Ball["Ball"]
         Socket["Socket"]
+      end
   end
  subgraph SmartKnob2["SmartKnob"]
+      subgraph pad3[ ]
         Pinion2["Pinion"]
         BLDC2["BLDC Motor"]
         ESP32_2["ESP32 S3"]
         9V2["Battery"]
+      end
   end
- subgraph RC2["Rack and Pinion"]
+ subgraph RC2["Actuator"]
+      subgraph pad4[ ]
         SmartKnob2
         Rack2["Rack"]
+      end
   end
  subgraph BJ2["Ball Joint"]
+      subgraph pad5[ ]
         Ball2["Ball"]
         Socket2["Socket"]
+      end
   end
  subgraph SmartKnob3["SmartKnob"]
+      subgraph pad6[ ]
         Pinion3["Pinion"]
         BLDC3["BLDC Motor"]
         ESP32_3["ESP32 S3"]
         9V3["Battery"]
+      end
   end
- subgraph RC3["Rack and Pinion"]
+ subgraph RC3["Actuator"]
+      subgraph pad7[ ]
         SmartKnob3
         Rack3["Rack"]
+      end
   end
  subgraph BJ3["Ball Joint"]
+      subgraph pad8[ ]
         Ball3["Ball"]
         Socket3["Socket"]
+      end
   end
     9V1 <--> ESP32_1
     ESP32_1 <--> BLDC1
@@ -59,6 +77,12 @@ flowchart BT
     Pinion3 <--> Rack3
     Rack3 <--> Socket3
     Socket3 <--> Ball3
-    Ball <--> Triangle["Triangle"]
+    Ball <--> Triangle["Triangular Tile"]
     Ball2 <--> Triangle
     Ball3 <--> Triangle
+
+classDef title font-size:40px;
+classDef default font-size:40px;
+classDef padding stroke:none,fill:none
+class RC1,RC2,RC3,BJ1,BJ2,BJ3,SmartKnob1,SmartKnob2,SmartKnob3 title;
+class pad0,pad1,pad2,pad3,pad4,pad5,pad6,pad7,pad8 padding;
