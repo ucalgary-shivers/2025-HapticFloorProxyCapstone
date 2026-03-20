@@ -6,12 +6,23 @@
 
 ## Mechanical Assembly
 
-### Assembling the Ball Joint
-1. Lorem ipsum dolor sit amet
+### Assembling the Ball Joints
+For each ball joint (3 total):
+1. Place the ball into the main body of the socket.
+2. Screw the socket lid onto the main socket body, ensuring the shaft of the ball is pointing through the hole in the lid.
+![Ball Joint exploded view](<Triangle Assembly/Ball Joint Exploded View.png>)
 
-### Assembling the Rack and Pinion
-1. Lorem Ipsum Dolor sit amet
-
+### Assembling the Actuators
+For each actuator (3 total): 
+1. Place the PCB into the bottom enclosure cavity. The ESP32 should be facing towards the rack-and-pinion side.
+2. Use the M3 bolts and locking nuts to hold the PCB in place. The tops of the bolts should lie flush with the bottom of the enclosure.
+3. Place the rack (linear) gear into the enclosure, with the square stub facing upwards. The rack should be able to slide freely.
+4. Use 4 M2.5 short screws (16mm length) to screw the pinion gear (round) into the BLDC motor. 
+5. Use 4 M2.5 long screws (25mm length) to screw the BLDC motor into the enclosure, so that the pinion and rack gears are able to mesh properly. Ensure that the screws are screwed into the back of the motor body and not into the encoder PCB.
 Caution: Ensure no wires are caught in the mechanical assembly while screwing in the motor.
 
-![BLDC Exploded View](<BLDC Design/BLDC Exploded View.png>)
+![BLDC actuator exploded view](<BLDC Design/BLDC Exploded View.png>)
+
+### Assembling the Full Assembly 
+1. Attach one ball joint to the rack stub of each actuator. They should mate snugly.
+2. Attach the triangular tile to the square top stub of each ball joint. They should also mate snugly.
