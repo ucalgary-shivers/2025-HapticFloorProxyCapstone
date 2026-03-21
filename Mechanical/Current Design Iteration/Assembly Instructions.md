@@ -22,6 +22,8 @@ Caution: Ensure no wires are caught in the mechanical assembly while screwing in
 
 ![BLDC actuator exploded view](<BLDC Design/BLDC Exploded View.png>)
 
+![BLDC actuator back screws](<BLDC Design/BLDC Back Screws View.png>)
+
 ## Electrical Assembly
 
 ### Assembling the Power Distribution Board
