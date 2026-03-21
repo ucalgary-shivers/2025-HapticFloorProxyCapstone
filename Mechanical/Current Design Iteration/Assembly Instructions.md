@@ -1,15 +1,13 @@
 # Assembly Instructions
 ![Overall exploded view of the assembly](<Overall Exploded View.png>)
 
-## PCB Assembly
-
-
 ## Mechanical Assembly
 
 ### Assembling the Ball Joints
 For each ball joint (3 total):
 1. Place the ball into the main body of the socket.
 2. Screw the socket lid onto the main socket body, ensuring the shaft of the ball is pointing through the hole in the lid.
+
 ![Ball Joint exploded view](<Triangle Assembly/Ball Joint Exploded View.png>)
 
 ### Assembling the Actuators
@@ -22,6 +20,21 @@ For each actuator (3 total):
 Caution: Ensure no wires are caught in the mechanical assembly while screwing in the motor.
 
 ![BLDC actuator exploded view](<BLDC Design/BLDC Exploded View.png>)
+
+## Electrical Assembly
+
+### Assembling the Power Distribution Board
+1. Take the 12V supply and plug it into the side of the board that says "12V Input"
+2. Plug in the 2-pin recepticle from the Motor PCB Board with the label "12V" into the power distribution board
+
+![Power Distribution Board image](<>)
+
+### Assembling the Motor Intergration Board
+1. There are 2 different plugs coming from the motor that must be plugged into the motor board.
+2. Mate the 4 pin plug to the 4-pin connector that has the labels "SCL, SDA, 3V3, GND"
+3. Mate the 3-pin plug to the 2-pin connector that has the labels "M3, M2, M1"
+
+![Motor Integration Board image](<>)
 
 ### Assembling the Full Assembly 
 1. Attach one ball joint to the rack stub of each actuator. They should mate snugly.
