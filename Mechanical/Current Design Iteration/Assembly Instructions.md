@@ -17,6 +17,7 @@ For each actuator (3 total):
 3. Place the rack (linear) gear into the enclosure, with the square stub facing upwards. The rack should be able to slide freely.
 4. Use 4 M2.5 short screws (16mm length) to screw the pinion gear (round) into the BLDC motor. 
 5. Use 4 M2.5 long screws (25mm length) to screw the BLDC motor into the enclosure, so that the pinion and rack gears are able to mesh properly. Ensure that the screws are screwed into the back of the motor body and not into the encoder PCB.
+
 Caution: Ensure no wires are caught in the mechanical assembly while screwing in the motor.
 
 ![BLDC actuator exploded view](<BLDC Design/BLDC Exploded View.png>)
@@ -25,16 +26,16 @@ Caution: Ensure no wires are caught in the mechanical assembly while screwing in
 
 ### Assembling the Power Distribution Board
 1. Take the 12V supply and plug it into the side of the board that says "12V Input"
-2. Plug in the 2-pin recepticle from the Motor PCB Board with the label "12V" into the power distribution board
+2. Plug in the 2-pin receptacle from the Motor PCB Board with the label "12V" into the power distribution board
 
-![Power Distribution Board image](<>)
+![Power Distribution Board image](<../../Electrical/Power Distribution Board/Power Distribution Board Image.png>)
 
 ### Assembling the Motor Intergration Board
 1. There are 2 different plugs coming from the motor that must be plugged into the motor board.
-2. Mate the 4 pin plug to the 4-pin connector that has the labels "SCL, SDA, 3V3, GND"
-3. Mate the 3-pin plug to the 2-pin connector that has the labels "M3, M2, M1"
+2. Mate the 4-pin plug to the 4-pin connector that has the labels "SCL, SDA, 3V3, GND"
+3. Mate the 3-pin plug to the 3-pin connector that has the labels "M3, M2, M1"
 
-![Motor Integration Board image](<>)
+![Motor Integration Board image](<../../Electrical/ESP32 Mounting Board/Motor Integration Board Image.png>)
 
 ### Assembling the Full Assembly 
 1. Attach one ball joint to the rack stub of each actuator. They should mate snugly.
