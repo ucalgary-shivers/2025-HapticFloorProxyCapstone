@@ -1,5 +1,8 @@
 #include <Arduino.h>
 #include <SimpleFOC.h>
+#include <esp_now.h>
+#include <WiFi.h>
+
 
 //mux i2c address
 #define MUX_ADDR 0x70
@@ -27,6 +30,30 @@
 #define IN3_3 6
 #define EN_3 7
 
+
+//ESPNOW comms
+typedef struct struct_message {
+  uint8_t mode;
+  float oscfreq;
+  float time;
+  float amplitude;
+  float phase1;
+  float phase2;
+  float phase3;
+} struct_message;
+struct_message myData;
+esp_now_peer_info_t peerInfo;
+uint8_t slaveMac[] = {0xF4, 0x12, 0xFA, 0xDA, 0xD4, 0x1C};
+
+void OnDataSent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status) {
+  static unsigned long lastPrint = 0;
+  if (millis() - lastPrint > 1000) {
+    Serial.print("Send: ");
+    Serial.println(status == ESP_NOW_SEND_SUCCESS ? "OK" : "FAIL");
+    lastPrint = millis();
+  }
+}
+
 //sensors
 MagneticSensorI2C sensor1 = MagneticSensorI2C(AS5600_I2C);
 MagneticSensorI2C sensor2 = MagneticSensorI2C(AS5600_I2C);
@@ -44,15 +71,16 @@ BLDCDriver3PWM driver3 = BLDCDriver3PWM(IN1_3, IN2_3, IN3_3, EN_3);
 
 float rampAngle = 1.57;      // 90 degrees in radians
 float minTorque = 0.3;        // minimum torque for small angles
-float maxTorque = 3.5;        // maximum torque 
+float maxTorque = 4.0;        // maximum torque 
 const float DEAD_ZONE = 0.03f; //deadzone size
 
 //oscillation mode parameters
 float oscFrequency = 0.5;     // 0.5 Hz
 unsigned long startTime = 0;   // timing for oscillation
+float amplitude = 1.57;  //90 degrees
 
 //mode selection
-enum HapticMode { SPRING, OSCILLATION, WAVE };
+enum HapticMode { SPRING, OSCILLATION, WAVE, TORQUE_OFF };
 HapticMode currentMode = SPRING;  //start in spring mode
 
 //track continuous angles
@@ -93,12 +121,16 @@ void handleSerialCommands() {
         currentMode = WAVE;
         startTime = millis();
         Serial.println("Switched to WAVE mode (ripple effect)");
+      } else if (mode == 3) {
+        currentMode = TORQUE_OFF;
+        startTime = millis();
+        Serial.println("Switched to OFF mode (no torque)");
       } else {
-        Serial.println("Invalid mode. Use MODE 0 (spring), 1 (oscillation), or 2 (wave)");
+        Serial.println("Invalid mode. Use MODE 0 (spring), 1 (oscillation), 2 (wave), or 3 (off)");
       }
     }
     else {
-      Serial.println("Unknown command. Use MODE 0, 1, or 2");
+      Serial.println("Unknown command. Use MODE 0, 1, 2, or 3");
     }
   }
 }
@@ -122,6 +154,19 @@ void setup() {
 
   startTime = millis();
   Serial.println("System Ready. Commands: MODE 0 (spring), 1 (oscillation), 2 (wave)");
+
+  //initialize espnow
+  Serial.begin(115200);
+  WiFi.mode(WIFI_STA);
+  esp_now_init();
+  esp_now_register_send_cb(OnDataSent);
+  memcpy(peerInfo.peer_addr, slaveMac, 6);
+  peerInfo.channel = 0;
+  peerInfo.encrypt = false;
+
+  if (esp_now_add_peer(&peerInfo) != ESP_OK){
+    Serial.println("Failed to add peer");
+  }
 }
 
 void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sensor, float &contAngle, float &prev, float &center) {
@@ -172,7 +217,7 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
   float magnitude;
   if (absAngle <= rampAngle) {
     float ratio = absAngle / rampAngle;
-    magnitude = maxTorque * ratio;
+    magnitude = maxTorque * ratio; //add variable 0<k<1 so that users can mess with the maxTorque
   } else {
     magnitude = maxTorque;
   }
@@ -200,6 +245,14 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
 }
 
 void loop() {
+  float torque1, torque2, torque3, torque4, torque5, torque6;
+  float phase2 = 2.094;  //120 degrees in radians
+  float phase3 = 4.188;  //240 degrees in radians
+  float phase4 = 0;      //0   degrees in radians
+  float phase5 = 2.094;  //120 degrees in radians
+  float phase6 = 4.188;  //240 degrees in radians
+  float time;
+
   //select motor 1's channel before reading its sensor
   selectMuxChannel(MOTOR1_CHANNEL);
   motor1.loopFOC();
@@ -210,7 +263,7 @@ void loop() {
   selectMuxChannel(MOTOR3_CHANNEL);
   motor3.loopFOC();
   
-  float torque1, torque2, torque3;
+
   
   if (currentMode == SPRING) {
     //spring mode
@@ -223,10 +276,7 @@ void loop() {
     selectMuxChannel(MOTOR3_CHANNEL);
     torque3 = computeTorque(continuousAngle3, prevAngle3, sensor3, center_angle3);
   } 
-  else {  //oscillation or wave mode
-    float time = (millis() - startTime) / 1000.0;
-    float amplitude = 1.57;  //90 degrees
-    
+  else if((currentMode == OSCILLATION) || (currentMode == WAVE)) {
     //read raw sensor angles
     selectMuxChannel(MOTOR1_CHANNEL);
     float raw1 = sensor1.getAngle();
@@ -234,6 +284,8 @@ void loop() {
     float raw2 = sensor2.getAngle();
     selectMuxChannel(MOTOR3_CHANNEL);
     float raw3 = sensor3.getAngle();
+
+    time = (millis() - startTime) / 1000.0;
     
     float target_offset1, target_offset2, target_offset3;
     
@@ -244,9 +296,6 @@ void loop() {
         target_offset3 = target_offset1;
     } 
     else { //wave - motors out of phase
-        float phase2 = 2.094;  //120 degrees in radians
-        float phase3 = 4.188;  //240 degrees in radians
-        
         target_offset1 = amplitude * abs(sin(2 * PI * oscFrequency * time));
         target_offset2 = amplitude * abs(sin(2 * PI * oscFrequency * time + phase2));
         target_offset3 = amplitude * abs(sin(2 * PI * oscFrequency * time + phase3));
@@ -274,6 +323,12 @@ void loop() {
     torque2 = constrain(torque2, -maxTorque, maxTorque);
     torque3 = constrain(torque3, -maxTorque, maxTorque);
   }
+  else
+  {
+    torque1 = 0.0;
+    torque2 = 0.0;
+    torque3 = 0.0;
+  }
 
   //apply torques to motors
   selectMuxChannel(MOTOR1_CHANNEL);
@@ -288,13 +343,28 @@ void loop() {
   //handle serial commands
   handleSerialCommands();
 
+
+
+  //Send slave new data
+  myData.mode = (uint8_t)currentMode;
+  myData.oscfreq = oscFrequency;
+  myData.time = time;
+  myData.amplitude = amplitude;
+  myData.phase1 = phase4;
+  myData.phase2 = phase5;
+  myData.phase3 = phase6;
+  esp_now_send(slaveMac, (uint8_t *) &myData, sizeof(myData));
+
+
+
   //debug
   static unsigned long lastPrint = 0;
   if (millis() - lastPrint > 1000) {
     Serial.print("Mode: ");
     if (currentMode == SPRING) Serial.print("SPRING");
     else if (currentMode == OSCILLATION) Serial.print("OSCILLATION");
-    else Serial.print("WAVE");
+    else if (currentMode == WAVE) Serial.print("WAVE");
+    else Serial.print("OFF");
     Serial.print(" | M1: "); Serial.print(torque1);
     Serial.print(" M2: "); Serial.print(torque2);
     Serial.print(" M3: "); Serial.println(torque3);
