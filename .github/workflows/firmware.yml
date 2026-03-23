@@ -28,7 +28,7 @@ jobs:
             # Avoid using single or double quotes for multiline patterns
             files: |
               .github/workflows/firmware.yml
-              example/matouch_knob/*.*
+              Software/BLDC*Firmware/*code/*.*
             base_sha: ${{ steps.last_successful_commit_push.outputs.sha }}
         - name: List firmware-related file changes
           env:
