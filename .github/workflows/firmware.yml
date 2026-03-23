@@ -60,5 +60,6 @@ jobs:
               - name: Simple FOC
                 version: 2.3.2
             sketch-paths: |
-              - Software/BLDC*Firmware/*code/*.*
+              - Software/BLDC Firmware/bldc-arduino-code/bldc-arduino-code.ino
+              - Software/BLDC Firmware/slave_code/
             fqbn: "esp32:esp32:esp32s3-devkitlipo:USBMode=hwcdc,CPUFreq=240,FlashMode=qio,FlashSize=4M,DebugLevel=none,PSRAM=disabled,LoopCore=1,EventsCore=1,EraseFlash=none" # from build.options.json in sketch build folder, without default/upload options: UploadSpeed=921600,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,PartitionScheme=default,JTAGAdapter=default
