@@ -75,9 +75,9 @@ float maxTorque = 4.0;        // maximum torque
 const float DEAD_ZONE = 0.03f; //deadzone size
 
 //oscillation mode parameters
-float oscFrequency = 0.5;     // 0.5 Hz
+float oscFrequency = 0.25;     // 0.25 Hz
 unsigned long startTime = 0;   // timing for oscillation
-float amplitude = 1.57;  //90 degrees
+float amplitude = 1.047;  //60 degrees
 
 //mode selection
 enum HapticMode { SPRING, OSCILLATION, WAVE, TORQUE_OFF };
@@ -246,11 +246,11 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
 
 void loop() {
   float torque1, torque2, torque3, torque4, torque5, torque6;
-  float phase2 = 2.094;  //120 degrees in radians
-  float phase3 = 4.188;  //240 degrees in radians
-  float phase4 = 0;      //0   degrees in radians
-  float phase5 = 2.094;  //120 degrees in radians
-  float phase6 = 4.188;  //240 degrees in radians
+  float phase2 = 1.047;  //60 degrees in radians
+  float phase3 = 2.094;  //120 degrees in radians
+  float phase4 = 3.142;  //180   degrees in radians
+  float phase5 = 4.188;  //240 degrees in radians
+  float phase6 = 5.236;  //300 degrees in radians
   float time;
 
   //select motor 1's channel before reading its sensor
