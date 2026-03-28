@@ -43,7 +43,7 @@ typedef struct struct_message {
 } struct_message;
 struct_message myData;
 esp_now_peer_info_t peerInfo;
-uint8_t slaveMac[] = {0xF4, 0x12, 0xFA, 0xDA, 0xD4, 0x1C};
+uint8_t secondaryMac[] = {0xF4, 0x12, 0xFA, 0xDA, 0xD4, 0x1C};
 
 void OnDataSent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status) {
   static unsigned long lastPrint = 0;
@@ -160,7 +160,7 @@ void setup() {
   WiFi.mode(WIFI_STA);
   esp_now_init();
   esp_now_register_send_cb(OnDataSent);
-  memcpy(peerInfo.peer_addr, slaveMac, 6);
+  memcpy(peerInfo.peer_addr, secondaryMac, 6);
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
 
@@ -345,7 +345,7 @@ void loop() {
 
 
 
-  //Send slave new data
+  //Send secondary esp new data
   myData.mode = (uint8_t)currentMode;
   myData.oscfreq = oscFrequency;
   myData.time = time;
@@ -353,7 +353,7 @@ void loop() {
   myData.phase1 = phase4;
   myData.phase2 = phase5;
   myData.phase3 = phase6;
-  esp_now_send(slaveMac, (uint8_t *) &myData, sizeof(myData));
+  esp_now_send(secondaryMac, (uint8_t *) &myData, sizeof(myData));
 
 
 
