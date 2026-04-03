@@ -57,6 +57,8 @@ flowchart BT
     Mux <--> FOC2["SimpleFOC Board"]
     Mux <--> FOC3["SimpleFOC Board"]
 
+    ESP32 <--> BLDC1 & BLDC2 & BLDC3
+
 
     Wall["Wall Power"] --> Power
     Power -.-> FOC1 & FOC2 & FOC3
@@ -64,9 +66,6 @@ flowchart BT
     FOC2 --> BLDC2
     FOC3 --> BLDC3
     Programming["USB Cable"] --> ESP32
-    Power -.-> BLDC1
-    Power -.-> BLDC2
-    Power -.-> BLDC3
     BLDC1 <--> Pinion1
     Pinion1 <--> Rack
     Rack <--> Socket
