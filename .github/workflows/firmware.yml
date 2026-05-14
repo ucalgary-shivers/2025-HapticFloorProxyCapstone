@@ -62,4 +62,4 @@ jobs:
             sketch-paths: |
               - Software/BLDC Firmware/primary_code/primary_code.ino
               - Software/BLDC Firmware/secondary_code/secondary_code.ino
-            fqbn: "esp32:esp32:esp32s3-devkitlipo:USBMode=hwcdc,CPUFreq=240,FlashMode=qio,FlashSize=4M,DebugLevel=none,PSRAM=disabled,LoopCore=1,EventsCore=1,EraseFlash=none" # from build.options.json in sketch build folder, without default/upload options: UploadSpeed=921600,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,PartitionScheme=default,JTAGAdapter=default
+            fqbn: "esp32:esp32:esp32s3-devkitlipo:CPUFreq=240,FlashMode=qio,FlashSize=4M,DebugLevel=none,PSRAM=disabled,LoopCore=1,EventsCore=1" # from build.options.json in sketch build folder, without default/upload options: UploadSpeed=921600,USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,PartitionScheme=default,EraseFlash=none,JTAGAdapter=default
