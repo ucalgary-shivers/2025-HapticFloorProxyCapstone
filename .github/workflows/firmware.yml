@@ -43,7 +43,7 @@ jobs:
           with:
             platforms: |
               - name: "esp32:esp32"
-                version: 2.0.17
+                version: 3.3.8
             libraries: |
               - name: ArduinoJson
                 version: 7.0.4
