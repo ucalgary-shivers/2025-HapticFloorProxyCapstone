@@ -43,7 +43,7 @@ typedef struct struct_message {
 } struct_message;
 struct_message myData;
 esp_now_peer_info_t peerInfo;
-uint8_t slaveMac[] = {0xF4, 0x12, 0xFA, 0xDA, 0xD4, 0x1C};
+uint8_t secondaryMac[] = {0xF4, 0x12, 0xFA, 0xDA, 0xD4, 0x1C};
 
 void OnDataSent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status) {
   static unsigned long lastPrint = 0;
@@ -75,9 +75,9 @@ float maxTorque = 4.0;        // maximum torque
 const float DEAD_ZONE = 0.03f; //deadzone size
 
 //oscillation mode parameters
-float oscFrequency = 0.5;     // 0.5 Hz
+float oscFrequency = 0.25;     // 0.25 Hz
 unsigned long startTime = 0;   // timing for oscillation
-float amplitude = 1.57;  //90 degrees
+float amplitude = 1.047;  //60 degrees
 
 //mode selection
 enum HapticMode { SPRING, OSCILLATION, WAVE, TORQUE_OFF };
@@ -160,7 +160,7 @@ void setup() {
   WiFi.mode(WIFI_STA);
   esp_now_init();
   esp_now_register_send_cb(OnDataSent);
-  memcpy(peerInfo.peer_addr, slaveMac, 6);
+  memcpy(peerInfo.peer_addr, secondaryMac, 6);
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
 
@@ -246,11 +246,11 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
 
 void loop() {
   float torque1, torque2, torque3, torque4, torque5, torque6;
-  float phase2 = 2.094;  //120 degrees in radians
-  float phase3 = 4.188;  //240 degrees in radians
-  float phase4 = 0;      //0   degrees in radians
-  float phase5 = 2.094;  //120 degrees in radians
-  float phase6 = 4.188;  //240 degrees in radians
+  float phase2 = 1.047;  //60 degrees in radians
+  float phase3 = 2.094;  //120 degrees in radians
+  float phase4 = 3.142;  //180   degrees in radians
+  float phase5 = 4.188;  //240 degrees in radians
+  float phase6 = 5.236;  //300 degrees in radians
   float time;
 
   //select motor 1's channel before reading its sensor
@@ -345,7 +345,7 @@ void loop() {
 
 
 
-  //Send slave new data
+  //Send secondary esp new data
   myData.mode = (uint8_t)currentMode;
   myData.oscfreq = oscFrequency;
   myData.time = time;
@@ -353,7 +353,7 @@ void loop() {
   myData.phase1 = phase4;
   myData.phase2 = phase5;
   myData.phase3 = phase6;
-  esp_now_send(slaveMac, (uint8_t *) &myData, sizeof(myData));
+  esp_now_send(secondaryMac, (uint8_t *) &myData, sizeof(myData));
 
 
 
