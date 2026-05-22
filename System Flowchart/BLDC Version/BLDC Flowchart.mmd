@@ -1,0 +1,89 @@
+---
+config:
+  layout: elk
+---
+flowchart BT
+ subgraph RC1["Actuator"]
+      subgraph pad0[ ]
+        Rack["Rack Gear"]
+        Pinion1["Pinion Gear"]
+        BLDC1["BLDC Motor"]
+      end
+  end
+ subgraph BJ1["Ball Joint"]
+      subgraph pad1[ ]
+        Ball["Ball"]
+        Socket["Socket"]
+      end
+  end
+ subgraph RC2["Actuator"]
+      subgraph pad2[ ]
+        Rack2["Rack Gear"]
+        Pinion2["Pinion Gear"]
+        BLDC2["BLDC Motor"]
+      end
+  end
+ subgraph BJ2["Ball Joint"]
+      subgraph pad3[ ]
+        Ball2["Ball"]
+        Socket2["Socket"]
+      end
+  end
+ subgraph RC3["Actuator"]
+      subgraph pad4[ ]
+        Rack3["Rack Gear"]
+        Pinion3["Pinion Gear"]
+        BLDC3["BLDC Motor"]
+      end
+  end
+ subgraph BJ3["Ball Joint"]
+      subgraph pad5[ ]
+        Ball3["Ball"]
+        Socket3["Socket"]
+      end
+  end
+
+    subgraph Breadboard
+        subgraph pad6[ ]
+        subgraph pad7[ ]
+        ESP32["ESP32 Microcontroller"] <-->
+        Mux["I2C Multiplexer"]
+        Power["12V Jack"]
+        end
+        end
+    end
+
+    Mux <--> FOC1["SimpleFOC Board"]
+    Mux <--> FOC2["SimpleFOC Board"]
+    Mux <--> FOC3["SimpleFOC Board"]
+
+    ESP32 <--> BLDC1 & BLDC2 & BLDC3
+
+
+    Wall["Wall Power"] --> Power
+    Power -.-> FOC1 & FOC2 & FOC3
+    FOC1 --> BLDC1
+    FOC2 --> BLDC2
+    FOC3 --> BLDC3
+    Programming["USB Cable"] --> ESP32
+    BLDC1 <--> Pinion1
+    Pinion1 <--> Rack
+    Rack <--> Socket
+    Socket <--> Ball
+    BLDC2 <--> Pinion2
+    Pinion2 <--> Rack2
+    Rack2 <--> Socket2
+    Socket2 <--> Ball2
+    BLDC3 <--> Pinion3
+    Pinion3 <--> Rack3
+    Rack3 <--> Socket3
+    Socket3 <--> Ball3
+    Ball <--> Triangle["Triangular Tile"]
+    Ball2 <--> Triangle
+    Ball3 <--> Triangle
+
+classDef title font-size:40px;
+classDef default font-size:40px;
+classDef padding stroke:none,fill:none
+class RC1,RC2,RC3,BJ1,BJ2,BJ3,PCB1,PCB2,PCB3,Breadboard title;
+class pad0,pad1,pad2,pad3,pad4,pad5,pad6,pad7,pad8 padding;
