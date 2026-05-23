@@ -43,7 +43,7 @@ typedef struct struct_message {
   float phase3;
 } struct_message;
 
-struct_message myData = {TORQUE_OFF, 0.0, 0.0, 0.0, 0.0, 0.0};
+struct_message myData = {TORQUE_OFF, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
 float rampAngle = 1.57;      // 90 degrees in radians
 float minTorque = 0.3;        // minimum torque for small angles
