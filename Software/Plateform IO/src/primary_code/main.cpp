@@ -135,39 +135,6 @@ void handleSerialCommands() {
   }
 }
 
-void setup() {
-  Serial.begin(115200);
-  
-  //initialize main i2c bus (ESP32 to MUX)
-  Wire.begin();
-
-  //select motor 1's channel before initializing its sensor
-  selectMuxChannel(MOTOR1_CHANNEL);
-  setupMotor(motor1, driver1, sensor1, continuousAngle1, prevAngle1, center_angle1);
-  
-  //motor setup
-  selectMuxChannel(MOTOR2_CHANNEL);
-  setupMotor(motor2, driver2, sensor2, continuousAngle2, prevAngle2, center_angle2);
-
-  selectMuxChannel(MOTOR3_CHANNEL);
-  setupMotor(motor3, driver3, sensor3, continuousAngle3, prevAngle3, center_angle3);
-
-  startTime = millis();
-  Serial.println("System Ready. Commands: MODE 0 (spring), 1 (oscillation), 2 (wave)");
-
-  //initialize espnow
-  Serial.begin(115200);
-  WiFi.mode(WIFI_STA);
-  esp_now_init();
-  esp_now_register_send_cb(OnDataSent);
-  memcpy(peerInfo.peer_addr, secondaryMac, 6);
-  peerInfo.channel = 0;
-  peerInfo.encrypt = false;
-
-  if (esp_now_add_peer(&peerInfo) != ESP_OK){
-    Serial.println("Failed to add peer");
-  }
-}
 
 void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sensor, float &contAngle, float &prev, float &center) {
   
@@ -242,6 +209,40 @@ float computeTorque(float &contAngle, float &prevAngle, MagneticSensorI2C &senso
     }
   }
   return torque;
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  //initialize main i2c bus (ESP32 to MUX)
+  Wire.begin(48,47);
+
+  //select motor 1's channel before initializing its sensor
+  selectMuxChannel(MOTOR1_CHANNEL);
+  setupMotor(motor1, driver1, sensor1, continuousAngle1, prevAngle1, center_angle1);
+  
+  //motor setup
+  selectMuxChannel(MOTOR2_CHANNEL);
+  setupMotor(motor2, driver2, sensor2, continuousAngle2, prevAngle2, center_angle2);
+
+  selectMuxChannel(MOTOR3_CHANNEL);
+  setupMotor(motor3, driver3, sensor3, continuousAngle3, prevAngle3, center_angle3);
+
+  startTime = millis();
+  Serial.println("System Ready. Commands: MODE 0 (spring), 1 (oscillation), 2 (wave)");
+
+  //initialize espnow
+  Serial.begin(115200);
+  WiFi.mode(WIFI_STA);
+  esp_now_init();
+  esp_now_register_send_cb(OnDataSent);
+  memcpy(peerInfo.peer_addr, secondaryMac, 6);
+  peerInfo.channel = 0;
+  peerInfo.encrypt = false;
+
+  if (esp_now_add_peer(&peerInfo) != ESP_OK){
+    Serial.println("Failed to add peer");
+  }
 }
 
 void loop() {
