@@ -1,0 +1,189 @@
+Removed Pin From Net: NetName=GND Pin=B1-1
+Removed Pin From Net: NetName=GPIO8_IN1 Pin=B1-2
+Removed Pin From Net: NetName=GPIO3_IN2 Pin=B1-3
+Removed Pin From Net: NetName=GPIO46_IN3 Pin=B1-4
+Removed Pin From Net: NetName=GPIO9_EN Pin=B1-5
+Removed Pin From Net: NetName=GND Pin=B1-7
+Change Component Designator: OldDesignator= NewDesignator=J3
+Change Component Designator: OldDesignator=12V NewDesignator=J1
+Change Component Designator: OldDesignator=M3 NewDesignator=J2
+Added Component: Designator=B3(SimpleFOC)
+Added Component: Designator=B4(SimpleFOC)
+Added Component: Designator=J4(CONN_S3B-XH-ALFSN_JST)
+Added Component: Designator=J5(CONN_S3B-XH-ALFSN_JST)
+Added Component: Designator=J6(JST_S4B-XH-A-1)
+Added Component: Designator=J7(JST_S4B-XH-A-1)
+Added Component: Designator=R1(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R2(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R3(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R4(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R5(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R6(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R7(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Add component: Footprint Not Found PW24
+Added Pin To Net: NetName=GPIO8_IN1 Pin=B3-2
+Added Pin To Net: NetName=GPIO3_IN2 Pin=B3-3
+Added Pin To Net: NetName=GPIO46_IN3 Pin=B3-4
+Added Pin To Net: NetName=GPIO9_EN Pin=B3-5
+Added Pin To Net: NetName=GND Pin=B3-14
+Added Pin To Net: NetName=12V Pin=B3-15
+Added Pin To Net: NetName=GND Pin=B4-14
+Added Pin To Net: NetName=12V Pin=B4-15
+Added Pin To Net: NetName=GND Pin=J6-4
+Added Pin To Net: NetName=GND Pin=J7-4
+Add Pin To Net: Unknown Pin: Pin U1-1
+Add Pin To Net: Unknown Pin: Pin U1-2
+Add Pin To Net: Unknown Pin: Pin U1-12
+Add Pin To Net: Unknown Pin: Pin U1-21
+Added Pin To Net: NetName=3V3_1 Pin=B3-6
+Added Pin To Net: NetName=3V3_1 Pin=J3-3
+Added Net: Name=3V3_1
+Added Pin To Net: NetName=3V3_2 Pin=B4-6
+Added Pin To Net: NetName=3V3_2 Pin=J6-3
+Added Net: Name=3V3_2
+Added Pin To Net: NetName=3V3_3 Pin=B1-6
+Added Pin To Net: NetName=3V3_3 Pin=J7-3
+Added Net: Name=3V3_3
+Added Pin To Net: NetName=3V3_ESP32 Pin=B2-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=R1-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R2-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R3-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R4-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R5-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R6-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R7-2
+Added Net: Name=3V3_ESP32
+Added Pin To Net: NetName=GPIO4_IN1 Pin=B1-2
+Added Pin To Net: NetName=GPIO4_IN1 Pin=B2-4
+Added Net: Name=GPIO4_IN1
+Added Pin To Net: NetName=GPIO5_IN2 Pin=B1-3
+Added Pin To Net: NetName=GPIO5_IN2 Pin=B2-5
+Added Net: Name=GPIO5_IN2
+Added Pin To Net: NetName=GPIO6_IN3 Pin=B1-4
+Added Pin To Net: NetName=GPIO6_IN3 Pin=B2-6
+Added Net: Name=GPIO6_IN3
+Added Pin To Net: NetName=GPIO7_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO7_EN Pin=B2-7
+Added Net: Name=GPIO7_EN
+Added Pin To Net: NetName=GPIO15_IN1 Pin=B2-8
+Added Pin To Net: NetName=GPIO15_IN1 Pin=B4-2
+Added Net: Name=GPIO15_IN1
+Added Pin To Net: NetName=GPIO16_IN2 Pin=B2-9
+Added Pin To Net: NetName=GPIO16_IN2 Pin=B4-3
+Added Net: Name=GPIO16_IN2
+Added Pin To Net: NetName=GPIO17_IN3 Pin=B2-10
+Added Pin To Net: NetName=GPIO17_IN3 Pin=B4-4
+Added Net: Name=GPIO17_IN3
+Added Pin To Net: NetName=GPIO18_EN Pin=B2-11
+Added Pin To Net: NetName=GPIO18_EN Pin=B4-5
+Added Net: Name=GPIO18_EN
+Added Pin To Net: NetName=I2C_SCL_1 Pin=J3-1
+Added Pin To Net: NetName=I2C_SCL_1 Pin=R3-1
+Added Net: Name=I2C_SCL_1
+Added Pin To Net: NetName=I2C_SCL_2 Pin=J6-1
+Added Pin To Net: NetName=I2C_SCL_2 Pin=R5-1
+Added Net: Name=I2C_SCL_2
+Added Pin To Net: NetName=I2C_SCL_3 Pin=J7-1
+Added Pin To Net: NetName=I2C_SCL_3 Pin=R7-1
+Added Net: Name=I2C_SCL_3
+Added Pin To Net: NetName=I2C_SCL_ESP32 Pin=B2-39
+Added Net: Name=I2C_SCL_ESP32
+Added Pin To Net: NetName=I2C_SDA_1 Pin=J3-2
+Added Pin To Net: NetName=I2C_SDA_1 Pin=R2-1
+Added Net: Name=I2C_SDA_1
+Added Pin To Net: NetName=I2C_SDA_2 Pin=J6-2
+Added Pin To Net: NetName=I2C_SDA_2 Pin=R4-1
+Added Net: Name=I2C_SDA_2
+Added Pin To Net: NetName=I2C_SDA_3 Pin=J7-2
+Added Pin To Net: NetName=I2C_SDA_3 Pin=R6-1
+Added Net: Name=I2C_SDA_3
+Added Pin To Net: NetName=I2C_SDA_ESP32 Pin=B2-38
+Added Net: Name=I2C_SDA_ESP32
+Added Pin To Net: NetName=M1_1 Pin=B3-10
+Added Pin To Net: NetName=M1_1 Pin=J2-1
+Added Net: Name=M1_1
+Added Pin To Net: NetName=M1_2 Pin=B4-10
+Added Pin To Net: NetName=M1_2 Pin=J4-1
+Added Net: Name=M1_2
+Added Pin To Net: NetName=M1_3 Pin=B1-10
+Added Pin To Net: NetName=M1_3 Pin=J5-1
+Added Net: Name=M1_3
+Added Pin To Net: NetName=M2_1 Pin=B3-9
+Added Pin To Net: NetName=M2_1 Pin=J2-2
+Added Net: Name=M2_1
+Added Pin To Net: NetName=M2_2 Pin=B4-9
+Added Pin To Net: NetName=M2_2 Pin=J4-2
+Added Net: Name=M2_2
+Added Pin To Net: NetName=M2_3 Pin=B1-9
+Added Pin To Net: NetName=M2_3 Pin=J5-2
+Added Net: Name=M2_3
+Added Pin To Net: NetName=M3_1 Pin=B3-8
+Added Pin To Net: NetName=M3_1 Pin=J2-3
+Added Net: Name=M3_1
+Added Pin To Net: NetName=M3_2 Pin=B4-8
+Added Pin To Net: NetName=M3_2 Pin=J4-3
+Added Net: Name=M3_2
+Added Pin To Net: NetName=M3_3 Pin=B1-8
+Added Pin To Net: NetName=M3_3 Pin=J5-3
+Added Net: Name=M3_3
+Added Pin To Net: NetName=NetR1_1 Pin=R1-1
+Added Net: Name=NetR1_1
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B3 DRI0058
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B4 DRI0058
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J3 JST-XH-4W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J4 JST-XH-3W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J5 JST-XH-3W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J6 JST-XH-4W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J7 JST-XH-4W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R1 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R2 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R3 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R4 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R5 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R6 4K7
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component R7 4K7
+Add Class Member: Failed to add class member : Component U1 PCA9548APWR
+Added Rule: Name=Schematic Supply Nets_1
+Added Rule: Name=Schematic Supply Nets_2

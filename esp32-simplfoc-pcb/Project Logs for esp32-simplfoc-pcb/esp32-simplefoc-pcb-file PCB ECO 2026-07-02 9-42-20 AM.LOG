@@ -1,0 +1,99 @@
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R1-2
+Removed Pin From Net: NetName=I2C_SDA_1 Pin=R2-1
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R2-2
+Removed Pin From Net: NetName=I2C_SCL_1 Pin=R3-1
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R3-2
+Removed Pin From Net: NetName=I2C_SDA_2 Pin=R4-1
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R4-2
+Removed Pin From Net: NetName=I2C_SCL_2 Pin=R5-1
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R5-2
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R6-2
+Removed Pin From Net: NetName=3V3_ESP32 Pin=R7-2
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R1
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R2
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R3
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R4
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R5
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R6
+Removed Member From Class: ClassName=esp32-simplefoc-schematic-file Member=R7
+Added Component: Designator=R8(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R9(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R10(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R11(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R12(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R13(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Added Component: Designator=R14(RESC1210(3225)_N)
+Add component (AddParameter): Name = "Case-EIA"; Value = "1210"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case-Metric"; Value = "3225"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = "0.5 W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Technology"; Value = "SMT"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "5 %"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4700.00 Ohm"; VariantName = "[No Variations]"
+Add component: Footprint Not Found PW24
+Added Pin To Net: NetName=3V3_ESP32 Pin=J7-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=J7-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R8-2
+Added Pin To Net: NetName=I2C_SDA_1 Pin=R9-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=R9-2
+Added Pin To Net: NetName=I2C_SCL_1 Pin=R10-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=R10-2
+Added Pin To Net: NetName=I2C_SDA_2 Pin=R11-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=R11-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R12-1
+Added Pin To Net: NetName=I2C_SCL_2 Pin=R13-1
+Added Pin To Net: NetName=3V3_ESP32 Pin=R13-2
+Added Pin To Net: NetName=3V3_ESP32 Pin=R14-1
+Add Pin To Net: Unknown Pin: Pin U2-1
+Add Pin To Net: Unknown Pin: Pin U2-2
+Add Pin To Net: Unknown Pin: Pin U2-3
+Add Pin To Net: Unknown Pin: Pin U2-4
+Add Pin To Net: Unknown Pin: Pin U2-6
+Add Pin To Net: Unknown Pin: Pin U2-7
+Add Pin To Net: Unknown Pin: Pin U2-8
+Add Pin To Net: Unknown Pin: Pin U2-9
+Add Pin To Net: Unknown Pin: Pin U2-10
+Add Pin To Net: Unknown Pin: Pin U2-11
+Add Pin To Net: Unknown Pin: Pin U2-12
+Added Pin To Net: NetName=NetR8_1 Pin=R8-1
+Added Net: Name=NetR8_1
+Added Pin To Net: NetName=NetR12_2 Pin=R12-2
+Added Net: Name=NetR12_2
+Added Pin To Net: NetName=NetR14_2 Pin=R14-2
+Added Net: Name=NetR14_2
+Added Class: Name=Multiplexer

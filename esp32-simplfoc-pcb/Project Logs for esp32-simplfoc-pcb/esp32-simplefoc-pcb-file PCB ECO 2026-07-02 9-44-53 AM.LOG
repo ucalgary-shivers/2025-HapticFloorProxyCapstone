@@ -1,0 +1,22 @@
+Added Component: Designator=U2(Multiplxer)
+Add component (AddParameter): Name = "Copyright"; Value = "Copyright (C) 2025 Ultra Librarian. All rights reserved."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Name"; Value = "Texas Instruments"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Part_Number"; Value = "PCA9548APWR"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=3V3_ESP32 Pin=U2-1
+Added Pin To Net: NetName=GND Pin=U2-2
+Added Pin To Net: NetName=I2C_SDA_ESP32 Pin=U2-3
+Added Pin To Net: NetName=I2C_SCL_ESP32 Pin=U2-4
+Added Pin To Net: NetName=NetR8_1 Pin=U2-5
+Added Pin To Net: NetName=GND Pin=U2-6
+Added Pin To Net: NetName=GND Pin=U2-7
+Added Pin To Net: NetName=GND Pin=U2-7
+Added Pin To Net: NetName=GND Pin=U2-8
+Added Pin To Net: NetName=I2C_SDA_1 Pin=U2-9
+Added Pin To Net: NetName=I2C_SCL_1 Pin=U2-10
+Added Pin To Net: NetName=I2C_SDA_2 Pin=U2-11
+Added Pin To Net: NetName=I2C_SCL_2 Pin=U2-12
+Added Pin To Net: NetName=NetR14_2 Pin=U2-13
+Added Pin To Net: NetName=NetR12_2 Pin=U2-14
+Added Member To Class: ClassName=Multiplexer Member=Component U2 PCA9548APWR
