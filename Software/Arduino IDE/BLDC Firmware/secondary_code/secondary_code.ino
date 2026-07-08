@@ -47,7 +47,7 @@ struct_message myData = {TORQUE_OFF, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
 float rampAngle = 1.57;      // 90 degrees in radians
 float minTorque = 0.3;        // minimum torque for small angles
-float maxTorque = 4.0;        // maximum torque 
+float maxTorque = 8.0;        // maximum torque 
 const float DEAD_ZONE = 0.03f; //deadzone size
 
 //sensors
@@ -110,14 +110,14 @@ void setupMotor(BLDCMotor &motor, BLDCDriver3PWM &driver, MagneticSensorI2C &sen
   sensor.init();
   motor.linkSensor(&sensor);
   
-  driver.voltage_power_supply = 12;
+  driver.voltage_power_supply = 24;
   driver.init();
   
   motor.linkDriver(&driver);
   
   motor.foc_modulation = FOCModulationType::SpaceVectorPWM;
   motor.controller = MotionControlType::torque;
-  motor.voltage_limit = 6;
+  motor.voltage_limit = 12;
   
   motor.PID_velocity.P = 0.05f;
   motor.PID_velocity.I = 0.02f;
