@@ -1,0 +1,42 @@
+---
+config:
+  theme: neo
+  layout: dagre
+---
+flowchart TB
+  HI(("Human
+    Interaction")) --> Sensor["Sensor"]
+ subgraph Triangles["Structural
+ Design"]
+        Tiles["Triangular
+        Tile"]
+        ATS["Actuator-
+        to-Screw"]
+  end
+ subgraph Rpi["Raspberry
+ Pi 5"]
+        SPI["SPI Pins"]
+        PWM["PWM Pins"]
+        control["Feedback
+        Control Logic"]
+        ossia["ossia.io"]
+  end
+    ATS --- Tiles
+    SPI --> control
+    control --> PWM
+    ossia --> PWM
+    LA["Linear
+    Actuator"] --- ATS
+    LA -- Position
+    Signal --> ADC["Analog-to-Digital
+    Converters"]
+    Sensor -- Interaction Detected --> ADC
+    Tiles --> HI
+    ADC -- SPI
+    Communication --> SPI
+    PWM -- PWM
+    Position Output --> LAC["Motor
+    Driver Board"]
+    LAC --> LA
+    soundsig["Audio
+    Signal"] --> ossia

@@ -1,1 +1,0 @@
-# Haptic Floor Proxy Firmware
