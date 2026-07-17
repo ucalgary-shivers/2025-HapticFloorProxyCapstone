@@ -1,0 +1,8 @@
+{
+  "motor_devices": {
+    "1": { "vid": "0x303A", "pid": "0x1001" }
+  },
+  "control_hz": 1000,
+  "oscillation": { "frequency": 5.0, "amplitude": 1.5 },
+  "motor_parameters": { "kp": 6.0, "damping": 0.15, "max_torque": 4, "filter_alpha": 0.20 }
+}

@@ -1,0 +1,19 @@
+{
+  "serial_port": "COM8",
+  "baudrate": 921600,
+  "mode": 3,
+  "control_mode": "position",
+  "telem_mode": "FULL",
+  "control_hz": 1000,
+  "max_torque": 1.5,
+  "spring_k": 1.0,
+  "kp": 1.0,
+  "damping": 0.1,
+  "oscillation": {
+    "frequency": 0.75,
+    "amplitude": 1,
+    "phase_per_motor": 1.047,
+    "kp": 2.0,
+    "damping": 0.1
+  }
+}
