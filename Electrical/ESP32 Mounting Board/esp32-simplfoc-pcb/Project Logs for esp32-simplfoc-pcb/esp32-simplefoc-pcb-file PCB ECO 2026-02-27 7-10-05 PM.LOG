@@ -1,0 +1,52 @@
+Added Component: Designator=B1(SimpleFocMini)
+Added Component: Designator=B2(ESP32)
+Add component (AddParameter): Name = "ComponentLink1Description"; Value = "User Manual"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1URL"; Value = "https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo/blob/main/DOCUMENTS/ESP32-S3-DevKit-LiPo.pdf"; VariantName = "[No Variations]"
+Added Component: Designator=J1(CONN_S2B-XH-A_JST)
+Added Component: Designator=J2(CONN_S3B-XH-ALFSN_JST)
+Added Component: Designator=J3(JST_S4B-XH-A-1)
+Added Pin To Net: NetName=GND Pin=B1-1
+Added Pin To Net: NetName=GPIO8_IN1 Pin=B1-2
+Added Pin To Net: NetName=GPIO8_IN1 Pin=B1-2
+Added Pin To Net: NetName=GPIO3_IN2 Pin=B1-3
+Added Pin To Net: NetName=GPIO3_IN2 Pin=B1-3
+Added Pin To Net: NetName=GPIO46_IN3 Pin=B1-4
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=3V3 Pin=B1-6
+Added Pin To Net: NetName=GND Pin=B1-7
+Added Pin To Net: NetName=M3 Pin=B1-8
+Added Pin To Net: NetName=M3 Pin=B1-8
+Added Pin To Net: NetName=M2 Pin=B1-9
+Added Pin To Net: NetName=M2 Pin=B1-9
+Added Pin To Net: NetName=M1 Pin=B1-10
+Added Pin To Net: NetName=M1 Pin=B1-10
+Add Pin To Net: Unknown Pin: Pin B1-14
+Add Pin To Net: Unknown Pin: Pin B1-15
+Added Pin To Net: NetName=GPIO8_IN1 Pin=B2-12
+Added Pin To Net: NetName=GPIO3_IN2 Pin=B2-13
+Added Pin To Net: NetName=GPIO46_IN3 Pin=B2-14
+Added Pin To Net: NetName=GPIO9_EN Pin=B2-15
+Added Pin To Net: NetName=GND Pin=B2-22
+Added Pin To Net: NetName=GND Pin=B2-23
+Added Pin To Net: NetName=I2C_SDA Pin=B2-38
+Added Pin To Net: NetName=I2C_SCL Pin=B2-39
+Added Pin To Net: NetName=GND Pin=B2-43
+Added Pin To Net: NetName=GND Pin=B2-44
+Added Pin To Net: NetName=12V Pin=J1-1
+Added Pin To Net: NetName=GND Pin=J1-2
+Added Pin To Net: NetName=M1 Pin=J2-1
+Added Pin To Net: NetName=M2 Pin=J2-2
+Added Pin To Net: NetName=M3 Pin=J2-3
+Added Pin To Net: NetName=I2C_SCL Pin=J3-1
+Added Pin To Net: NetName=I2C_SDA Pin=J3-2
+Added Pin To Net: NetName=3V3 Pin=J3-3
+Added Pin To Net: NetName=GND Pin=J3-4
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B1 DRI0058
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B2 ESP32-S3-LiPo
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J1 JST-HX-2W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J2 JST-XH-3W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J3 JST-XH-4W

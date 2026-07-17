@@ -1,0 +1,14 @@
+Added Net: Name=3V3
+Added Net: Name=12V
+Added Net: Name=GND
+Added Net: Name=GPIO3_IN2
+Added Net: Name=GPIO8_IN1
+Added Net: Name=GPIO9_EN
+Added Net: Name=GPIO46_IN3
+Added Net: Name=I2C_SCL
+Added Net: Name=I2C_SDA
+Added Net: Name=M1
+Added Net: Name=M2
+Added Net: Name=M3
+Added Class: Name=esp32-simplefoc-schematic-file
+Added Rule: Name=Schematic Supply Nets

@@ -1,0 +1,2 @@
+Remove Pin=B1-15 From Net=12V
+Change Component Footprint: Designator=B1 Old Footprint=SimpleFocMini New Footprint=

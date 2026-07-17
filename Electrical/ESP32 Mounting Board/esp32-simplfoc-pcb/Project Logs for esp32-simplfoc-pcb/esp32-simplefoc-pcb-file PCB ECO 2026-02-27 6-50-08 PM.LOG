@@ -1,0 +1,14 @@
+Added Component: Designator=J2(CONN_S3B-XH-ALFSN_JST)
+Added Component: Designator=J3(JST_S4B-XH-A-1)
+Add Pin To Net: Unknown Pin: Pin B1-8
+Add Pin To Net: Unknown Pin: Pin B1-9
+Add Pin To Net: Unknown Pin: Pin B1-10
+Added Pin To Net: NetName=M1 Pin=J2-1
+Added Pin To Net: NetName=M2 Pin=J2-2
+Added Pin To Net: NetName=M3 Pin=J2-3
+Added Pin To Net: NetName=I2C_SCL Pin=J3-1
+Added Pin To Net: NetName=I2C_SDA Pin=J3-2
+Added Pin To Net: NetName=3V3 Pin=J3-3
+Added Pin To Net: NetName=GND Pin=J3-4
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J2 JST-XH-3W
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component J3 JST-XH-4W

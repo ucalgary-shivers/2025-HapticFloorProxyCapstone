@@ -1,0 +1,19 @@
+Added Component: Designator=B1(SimpleFOC)
+Added Pin To Net: NetName=GND Pin=B1-1
+Added Pin To Net: NetName=GPIO8_IN1 Pin=B1-2
+Added Pin To Net: NetName=GPIO3_IN2 Pin=B1-3
+Added Pin To Net: NetName=GPIO46_IN3 Pin=B1-4
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=GPIO9_EN Pin=B1-5
+Added Pin To Net: NetName=3V3 Pin=B1-6
+Added Pin To Net: NetName=GND Pin=B1-7
+Added Pin To Net: NetName=M3 Pin=B1-8
+Added Pin To Net: NetName=M2 Pin=B1-9
+Added Pin To Net: NetName=M1 Pin=B1-10
+Added Pin To Net: NetName=M1 Pin=B1-10
+Added Pin To Net: NetName=GND Pin=B1-14
+Added Pin To Net: NetName=12V Pin=B1-15
+Added Member To Class: ClassName=esp32-simplefoc-schematic-file Member=Component B1 DRI0058

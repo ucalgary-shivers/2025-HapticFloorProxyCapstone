@@ -1,0 +1,4 @@
+Remove Pin=B1-8 From Net=M3
+Remove Pin=B1-9 From Net=M2
+Remove Pin=B1-10 From Net=M1
+Change Component Footprint: Designator=B1 Old Footprint=SimpleFocMini New Footprint=
