@@ -2,7 +2,7 @@
 
 Holder:
 * Layer Height 0.3mm (0.2mm with screw holes)
-* Infill Density 15
+* Infill Density 13 (15 with screw holes)
 * Grid Supports
 
 Pinion: 
