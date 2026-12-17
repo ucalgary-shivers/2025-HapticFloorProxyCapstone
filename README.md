@@ -4,11 +4,6 @@ ENGG 501/502 Interdisciplinary Capstone Project
 
 ## Contributors
 
-### Project Sponsors
-
-* Dr. Christian Frisson ([ChristianFrisson](https://github.com/ChristianFrisson))
-* Isaac Ng ([nkh6601](https://github.com/nkh6601))
-
 ### Mechanical
 
 * Sebastian Gil ([EmpOfBol](https://github.com/EmpOfBol))
@@ -23,6 +18,11 @@ ENGG 501/502 Interdisciplinary Capstone Project
 
 * Aidan Gaede-Janke ([AidanGJ](https://github.com/AidanGJ))
 * Yaseen Rashid ([YaseeenMR](https://github.com/YaseeenMR))
+
+### Project Sponsors
+
+* Isaac Ng ([nkh6601](https://github.com/nkh6601))
+* Christian Frisson ([ChristianFrisson](https://github.com/ChristianFrisson))
 
 ## Contents
 
